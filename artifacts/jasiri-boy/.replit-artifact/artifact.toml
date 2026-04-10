@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "JasiriBoy"
+version = "1.0.0"
+id = "artifacts/jasiri-boy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18811
+
+[services.development]
+run = "pnpm --filter @workspace/jasiri-boy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jasiri-boy", "run", "build" ]
+publicDir = "artifacts/jasiri-boy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18811"
+BASE_PATH = "/"
